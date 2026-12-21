@@ -279,7 +279,7 @@
         boutonPlus.hidden = true;
         boutonPartager.hidden = true;
 
-        titre.textContent = "Liste Pokémon partagée";
+        titre.textContent = "Les cartes préféré de ton ami";
         message.hidden = false;
         message.textContent = "Chargement de la liste...";
         compteur.textContent = "Chargement...";

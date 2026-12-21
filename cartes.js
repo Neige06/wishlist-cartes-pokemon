@@ -275,6 +275,7 @@
         modePartage = true;
 
         document.querySelector(".recherche-cartes").hidden = true;
+        document.querySelector("h1").hidden = true;
         boutonEnvies.hidden = true;
         boutonPlus.hidden = true;
         boutonPartager.hidden = true;

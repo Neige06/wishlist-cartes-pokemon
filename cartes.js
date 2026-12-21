@@ -274,8 +274,7 @@
     async function chargerListePartagee(ids) {
         modePartage = true;
 
-        recherche.hidden = true;
-        boutonRecherche.hidden = true;
+        document.querySelector(".recherche-cartes").hidden = true;
         boutonEnvies.hidden = true;
         boutonPlus.hidden = true;
         boutonPartager.hidden = true;

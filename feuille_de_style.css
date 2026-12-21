@@ -1,0 +1,395 @@
+/* GLOBAL */
+
+@font-face {
+    font-family: 'azonix';
+    src: url('fonts/azonix.ttf') format('truetype');
+}
+
+body, button, a, input, select {
+    cursor: url("img/curseur.png") 8 8, auto;
+}
+
+body {
+    font-family: 'bahnschrift', sans-serif;
+    margin: 0;
+    background-color: #F7F5FA;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+}
+
+
+#page {
+    max-width: 980px;
+    margin: 65px auto 0;
+    padding: 10px ;
+    line-height: 1.6;
+    flex: 1;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#page p {
+    text-align: justify;
+}
+
+
+/* TITRES */
+
+h1 {
+    font-family: 'azonix', sans-serif;
+    text-align: center;
+    white-space: nowrap;
+    color: #655581;
+}
+
+h1 a {
+    text-decoration: none;
+    color: inherit;
+}
+
+h2 {
+    color: #655581;
+    font-size: 25px;
+    text-align: center;
+}
+
+section {
+    color: #655581;
+    font-size: 20px;
+}
+
+
+/* NAVIGATION */
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 65px;
+    background: rgba(101, 85, 129, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 3px 15px rgba(40, 30, 60, 0.12);
+}
+
+nav img {
+    width: 50px;
+    height: 50px;
+    margin-left: 10px;
+}
+
+nav ul {
+    display: flex;
+    gap: 25px;
+    margin-left: auto;
+    margin-right: 20px;
+    list-style: none;
+}
+
+nav a {
+    color: #FFFFFF;
+    font-size: 17px;
+    text-decoration: none;
+}
+
+nav a:hover,
+footer a:hover {
+    color: #D4C9E5;
+}
+
+
+
+/* BOUTONS */
+.barre-recherche button, .bouton-envie, .bouton-secondaire, #bouton-envies, #bouton-partager, .bouton-haut {
+    padding: 14px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background-color: #D4C9E5;
+    color: #655581;
+    font-size: 15px;
+    font-weight: bold;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+/* Boutons Hover */
+.barre-recherche button:hover, .bouton-envie:hover, .bouton-secondaire:hover, #bouton-envies:hover, #bouton-partager:hover, .bouton-haut:hover {
+    background-color: #dccdf1;
+    border-color: #897BAA;
+     color: #393449;
+    box-shadow: 0 4px 12px rgba(80, 60, 110, 0.15);
+    transform: translateY(-2px);
+}
+
+
+.zone-chargement {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-top: 35px;
+    padding-bottom: 30px;
+}
+
+.bouton-haut {
+    display: inline-block;
+    text-decoration: none;
+}
+
+.bouton-envie {
+    width: max-content;
+    max-width: 100%;
+    box-sizing: border-box;
+    white-space: normal;
+    font-size: 14px;
+
+}
+
+
+
+/*Barre de recherches*/
+.recherche-cartes {
+    max-width: auto;
+    margin: 0 auto 85px;
+    padding: 22px;
+    border-radius: 16px;
+    background: #FFFFFF;
+}
+
+
+.barre-recherche {
+    display: flex;
+    gap: 10px;
+}
+
+.barre-recherche input {
+    flex: 1;
+    padding: 13px 15px;
+    border: 1px solid #d4cde0;
+    border-radius: 9px;
+    background: #fcfbfe;
+}
+
+.barre-recherche input:focus {
+    outline: 1px solid #897BAA;
+}
+.barre-recherche input:hover {
+    border-color: #897BAA;
+    box-shadow: 0 0 8px rgba(80, 60, 110, 0.15);
+}
+.recherche-cartes:hover {
+    border-color: #897BAA;
+    box-shadow: 0 5px 20px rgba(80, 60, 110, 0.15);
+}
+
+
+/*Ajustement des deux titres et deux boutons*/
+.titre-resultats {
+    margin: 0 0 3px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+/*Titre Cartes/liste d'envie*/
+.page-cartes .titre-resultats h2 {
+    margin: 0 0 3px;
+    font-size: 25px;
+    text-align: left;
+}
+
+/*Nombre de cartes affichées*/
+.titre-resultats p {
+    color: #827b90;
+    font-size: 14px;
+    text-align: left !important;
+}
+
+
+.grille-cartes {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+.carte-pokemon {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #e5dfed;
+    border-radius: 15px;
+    background: #FFFFFF;
+    box-shadow: 0 3px 10px rgba(60, 40, 90, 0.05);
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+
+.carte-pokemon:hover {
+    transform: translateY(-6px);
+    border-color: #897BAA;
+    box-shadow: 0 10px 25px rgba(80, 60, 110, 0.15);
+}
+
+/*Image*/
+.carte-pokemon > img {
+    display: block;
+    width: 100%;
+    height: auto;
+    padding: 0;
+    background: none;
+    transition: transform 0.3s;
+}
+
+.carte-pokemon:hover > img {
+    transform: scale(1.03);
+}
+
+.infos-carte {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.infos-carte .bouton-envie {
+    margin-top: auto;
+    align-self: center;
+}
+
+
+/*Nom Pokémon*/
+.infos-carte h3 {
+    margin: 0;
+    color: #393449;
+    font-size: 17px;
+}
+
+.infos-carte .details-carte {
+    margin: 0 0 12px;
+    color: #655581;
+    font-size: 12px !important;
+    text-align: left !important;
+}
+
+
+/* ADAPTATION AUX ÉCRANS */
+@media screen and (max-width: 620px) {
+
+    #page.page-cartes {
+        padding: 82px 12px 30px;
+        min-width: 0;
+    }
+
+    #grille-cartes {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .infos-carte {
+        padding: 10px;
+    }
+
+    .infos-carte h3 {
+        font-size: 15px;
+    }
+
+    /* Titre principal */
+    h1,
+    h1 a,
+    h1 a:link,
+    h1 a:visited,
+    h1 a:hover,
+    h1 a:active {
+        font-size: 25px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    /* Titre des résultats et boutons */
+    .titre-resultats {
+        flex-wrap: wrap;
+        gap: 10px;
+        min-width: 0;
+    }
+
+    .page-cartes .titre-resultats h2 {
+        font-size: 19px;
+        overflow-wrap: anywhere;
+    }
+
+    #bouton-envies,
+    #bouton-partager {
+        padding: 10px;
+        font-size: 12px;
+        white-space: normal;
+        flex: 1;
+        min-width: 0;
+    }
+}
+
+/* PIED DE PAGE */
+footer {
+    padding: 5px;
+    background-color: #514568;
+    color: #FFFFFF;
+    text-align: center;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: auto;
+    flex-shrink: 0;
+}
+
+footer a {
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+html {
+    background-color: #514568;
+    overscroll-behavior-y: none;
+}
+
+/* BOUTON RETOUR EN HAUT */
+html {
+    scroll-behavior: smooth;
+}
+
+.bouton-remonter-fixe {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #28032682;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 50%;
+    text-decoration: none;
+    z-index: 1000;
+}
+
+.bouton-remonter-fixe:hover {
+    background: #14021382;
+    color: white;
+
+}
+
+/* Masquer le bouton sur téléphone */
+@media screen and (max-width: 620px) {
+    .bouton-remonter-fixe {
+        display: none;
+    }
+}
+
+/* Masquer le lien de navigation hors téléphone */
+@media screen and (min-width: 621px) {
+    .lien-remonter-mobile {
+        display: none;
+    }
+}

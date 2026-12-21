@@ -75,6 +75,8 @@ nav {
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     box-shadow: 0 3px 15px rgba(40, 30, 60, 0.12);
+    white-space: nowrap;
+
 }
 
 nav img {
@@ -283,7 +285,7 @@ footer a:hover {
 @media screen and (max-width: 620px) {
 
     #page.page-cartes {
-        padding: 82px 12px 30px;
+        padding: 15px 12px 30px;
         min-width: 0;
     }
 

@@ -380,7 +380,7 @@ html {
 .bouton-remonter-fixe {
     position: fixed;
     bottom: 20px;
-    right: 20px;
+    right: 100px;
     background: #28032682;
     color: white;
     padding: 10px 15px;

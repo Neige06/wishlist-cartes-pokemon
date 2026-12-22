@@ -71,7 +71,7 @@ nav {
     align-items: center;
     width: 100%;
     height: 65px;
-    background: rgba(101, 85, 129, 0.88);
+    background: #655581e2;
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     box-shadow: 0 3px 15px rgba(40, 30, 60, 0.12);
@@ -101,7 +101,7 @@ nav a {
 
 nav a:hover,
 footer a:hover {
-    color: #D4C9E5;
+    color: #655581;
 }
 
 
@@ -352,7 +352,7 @@ footer a:hover {
 /* PIED DE PAGE */
 footer {
     padding: 5px;
-    background-color: #514568;
+    background-color: #655581e2;
     color: #FFFFFF;
     text-align: center;
     width: 100%;

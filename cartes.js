@@ -73,13 +73,25 @@
     }
 
     function sauvegarderEnvies() {
-        localStorage.setItem("pokemon-envies", JSON.stringify(envies));
-        compteurEnvies.textContent = envies.length;
+    localStorage.setItem("pokemon-envies", JSON.stringify(envies));
+    compteurEnvies.textContent = envies.length;
     }
 
+    function actualiserTexteBoutonEnvies() {
+        const texte = [...boutonEnvies.childNodes].find(
+            noeud => noeud.nodeType === Node.TEXT_NODE && noeud.textContent.trim()
+        );
+    
+        if (texte) {
+            texte.textContent = afficherEnvies
+                ? "Retour au catalogue "
+                : "Ma liste d'envies ";
+        }
+    }
+    
     function afficherCartes(cartes) {
-        grille.replaceChildren();
-        message.hidden = cartes.length > 0;
+    grille.replaceChildren();
+    message.hidden = cartes.length > 0;
 
         if (!cartes.length) {
             message.textContent = afficherEnvies
@@ -255,6 +267,7 @@
 
     boutonEnvies.addEventListener("click", () => {
         afficherEnvies = !afficherEnvies;
+        actualiserTexteBoutonEnvies();
         document.querySelector(".recherche-cartes").hidden = afficherEnvies;
         document.querySelector("h1").hidden = afficherEnvies;
 

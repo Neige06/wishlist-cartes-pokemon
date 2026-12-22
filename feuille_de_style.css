@@ -359,6 +359,7 @@ footer {
     box-sizing: border-box;
     margin-top: auto;
     flex-shrink: 0;
+    box-shadow: 0 3px 15px rgba(40, 30, 60, 0.12);
 }
 
 footer a {

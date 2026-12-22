@@ -255,6 +255,8 @@
 
     boutonEnvies.addEventListener("click", () => {
         afficherEnvies = !afficherEnvies;
+        document.querySelector(".recherche-cartes").hidden = afficherEnvies;
+        document.querySelector("h1").hidden = afficherEnvies;
 
         boutonEnvies.setAttribute("aria-pressed", String(afficherEnvies));
         titre.textContent = afficherEnvies

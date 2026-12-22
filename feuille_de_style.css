@@ -132,6 +132,13 @@ footer a:hover {
     padding: 12px;
 }
 
+@media screen and (max-width: 450px) {
+    #bouton-partager {
+        flex: 0 0 100%;
+        box-sizing: border-box;
+    }
+}
+
 
 .zone-chargement {
     display: flex;

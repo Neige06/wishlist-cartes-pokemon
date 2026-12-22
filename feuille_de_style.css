@@ -195,12 +195,21 @@ footer a:hover {
 
 /*Ajustement des deux titres et deux boutons*/
 .titre-resultats {
-    margin: 0 0 3px;
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    justify-content: space-between;
     gap: 16px;
     margin-bottom: 20px;
+}
+
+#bouton-envies {
+    grid-column: 2;
+}
+
+#bouton-partager {
+    grid-column: 1 / -1;
+    width: 100%;
+    box-sizing: border-box;
 }
 
 /*Titre Cartes/liste d'envie*/
